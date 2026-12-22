@@ -91,13 +91,15 @@ $$('[data-type],.tool-row,.numbers-panel,.chef-traits,.routes,.reward-panel,.roa
 
 const opening=$('.opening-sequence'),stage=$('.monitor-stage'),intro=$('.hero-intro'),hint=$('.scroll'),portal=$('.portal-scene'),portalBG=$('.portal-background'),speed=$('.portal-speed'),title=$('.portal-title'),caption=$('.portal-caption');
 const portalCharacters=$$('.portal-character'),portalFoods=$$('.portal-food');
+const mobileDownload=$('.mobile-game-download');
 let scheduled=false,lastRecipe=-1,lastSignal=-1,lastToaster=-1,lastAlert=-1,lastFeedScroll=-1;let typeTimer;
 function typeAlert(text){clearInterval(typeTimer);const el=$('#alert-text');if(!motionOn()){el.textContent=text;return}let i=0;el.textContent='';typeTimer=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typeTimer)},31)}
 function progress(el){const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))}
 function render(){
- scheduled=false;if(!motionOn())return;
+ scheduled=false;if(!motionOn()){mobileDownload.style.opacity='1';mobileDownload.style.visibility='visible';return;}
  const r=opening.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,opening.offsetHeight-innerHeight)),zoom=smooth(.03,.51,p),cross=smooth(.32,.56,p),arrive=smooth(.45,.73,p),exit=smooth(.86,1,p);
  stage.style.transform='scale('+(1+zoom*3.3)+') translateY('+(-zoom*6)+'%)';stage.style.opacity=1-smooth(.4,.6,p);intro.style.opacity=1-smooth(0,.18,p);hint.style.opacity=1-smooth(.02,.18,p);
+ mobileDownload.style.opacity=1-smooth(.02,.18,p);mobileDownload.style.visibility=p<.18?'visible':'hidden';
  portal.style.visibility=p>.30?'visible':'hidden';portal.style.opacity=cross;portal.style.setProperty('--portal-exit',exit);portalBG.style.transform='scale('+(1.42-.32*arrive+.17*exit)+')';speed.style.opacity=Math.sin(Math.PI*clamp((p-.22)/.4))*.75;
  title.style.opacity=arrive;title.style.transform='translate(-50%,-50%) scale('+(.55+arrive*.58+exit*.35)+')';caption.style.opacity=smooth(.7,.86,p);
  portalCharacters.forEach((el,i)=>{const a=smooth(.43+i*.025,.68+i*.025,p),out=smooth(.89,1,p),side=i===2?-1:1,color=el.classList.contains('blue')?'blue':el.classList.contains('pink')?'pink':null;if(color){const frame=framePaths[color][Math.min(23,Math.floor(clamp((p-.46-(color==='pink'?.055:0))/.43)*23))];if(frame.complete&&frame.naturalWidth&&el.src!==frame.src)el.src=frame.src}el.style.opacity=a*(1-out*.7);el.style.transform='translate('+side*((1-a)*70+out*40)+'%,'+((1-a)*40-out*25-Math.sin(a*Math.PI)*21)+'%) rotate('+side*(-25+a*20+out*18)+'deg)'});

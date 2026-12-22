@@ -158,3 +158,22 @@ body{font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size
 .hero-frame .hero-tomato{right:4%;bottom:15%;width:7%}
 .opening-sequence .hero-frame .scroll{left:8.5%;bottom:2.2%;translate:none;justify-content:flex-start}
 .hero-frame .monitor-hint{bottom:3.5%}
+
+/* Game distribution links and the Steam sign-in requirement. */
+.opening-sequence .hero-frame .monitor-screen .hero-text .actions{max-width:none;flex-wrap:wrap;gap:.5cqw}
+.hero-frame .monitor-screen .btn.game-download{background:var(--mint);color:#142431}
+.opening-sequence .hero-frame .monitor-screen .hero-text .hero-download-note{margin:.65cqw 0 0;font-size:.76cqw;font-weight:700;color:#fff2bd}
+.end-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.end-actions .btn.ghost{color:white;border-color:#f7f2e7a0;background:#14243175}
+.download-guide{margin:8px auto 0;max-width:620px;color:#fff8e7;font-size:16px;line-height:1.65;text-shadow:0 1px 3px #14243188}
+.download-guide strong{font-size:14px;color:#ffdc66}
+.download-guide p{margin:5px 0 0}
+@media(max-width:600px){.opening-sequence .hero-frame .monitor-screen .hero-text .hero-download-note{font-size:1.15cqw}.end-actions{gap:8px}.download-guide{font-size:14px}}
+
+.mobile-game-download{display:none}
+@media(max-width:600px) and (orientation:portrait){
+  .opening-sequence .hero-frame .monitor-screen .game-download,.opening-sequence .hero-frame .monitor-screen .hero-download-note{display:none}
+  .mobile-game-download{display:block;position:absolute;top:calc(50% + 28.125vw + 24px);left:50%;transform:translateX(-50%);z-index:10;text-align:center;color:#182833;width:90%}
+  .mobile-game-download .btn{background:#142431;color:#fff6df;min-height:44px}
+  .mobile-game-download p{margin:8px 0 0;font-size:12px;font-weight:700}
+}
